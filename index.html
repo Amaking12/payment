@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Complete Your Payment</title>
+  <style>
+    body {
+      margin:0;
+      font-family: Arial, sans-serif;
+      background:#0f172a;
+      color:#e2e8f0;
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      height:100vh;
+    }
+    .container {
+      background:#1e293b;
+      padding:32px;
+      border-radius:12px;
+      text-align:center;
+      max-width:700px;
+      width:90%;
+      box-shadow:0 4px 12px rgba(0,0,0,0.4);
+    }
+    h1 {
+      margin-bottom:10px;
+      color:#3b82f6;
+    }
+    p {
+      margin-bottom:20px;
+      font-size:14px;
+      color:#cbd5e1;
+    }
+    .wallet-box {
+      background:#0f172a;
+      border:1px solid #3b82f6;
+      border-radius:8px;
+      padding:16px;
+      word-break:break-all;
+      font-size:14px;
+      margin-bottom:20px;
+    }
+    button {
+      background:#3b82f6;
+      color:#fff;
+      border:none;
+      padding:12px 24px;
+      font-size:14px;
+      font-weight:bold;
+      border-radius:6px;
+      cursor:pointer;
+    }
+    button:hover {
+      background:#60a5fa;
+    }
+    .note {
+      margin-top:16px;
+      font-size:12px;
+      color:#94a3b8;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h1>Complete Your Payment</h1>
+    <p>Copy this address to complete the payment:</p>
+    <div class="wallet-box" id="wallet">
+      lnbc922980n1p5tyfj3pp59c9gmd0x88a6r5z5ks5nx3zjn5vcfne4enmckmtze3mmzuv38npqdqqcqzzsxqyz5vqsp5t7ad6jp3hnp4phv2v9rpad20nu3znpdteda3xw382twz9u55s0uq9qxpqysgq6qcw2l9wrurfhzudvg242knme5xf7cuun62u4g8lllhqem9wvadrm77v8rpzht25geagp9e37a9yd49yd9sh63h5h8dckd8n3rpexucq8g4y52
+    </div>
+    <button onclick="copyWallet()">Copy Address</button>
+    <div class="note">Thank you for your cooperation.</div>
+  </div>
+
+  <script>
+    function copyWallet() {
+      const wallet = document.getElementById("wallet").innerText;
+      navigator.clipboard.writeText(wallet).then(() => {
+        alert("Wallet address copied!");
+      });
+    }
+  </script>
+</body>
+</html>
